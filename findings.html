@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semantic Enricher — Review Findings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Semantic Enricher — Findings Viewer</h1>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="tables.html">Tables</a>
+      <a href="findings.html">Review findings</a>
+      <a href="traps.html">Trap findings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="dataset-tag">lincs_masked</div>
+  </header>
+
+  <main>
+    <h2>Review findings</h2>
+    <p class="muted small">Holistic checks the reviewer agent emitted: FK integrity, grain consistency, unit coherence, cross-domain co-occurrence plausibility, and more.</p>
+
+    <div class="filter-bar">
+      <input id="q" placeholder="Search reasoning, claim_ref, suggestion…">
+      <select id="verdict">
+        <option value="">All verdicts</option>
+        <option value="fail">FAIL only</option>
+        <option value="warn">WARN only</option>
+        <option value="pass">PASS only</option>
+      </select>
+      <select id="cat">
+        <option value="">All categories</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div id="content"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  loadAll().then(() => {
+    const all = DATA.reviews;
+    const cats = [...new Set(all.map(r => r.category))].sort();
+    const catSelect = document.getElementById("cat");
+    cats.forEach(c => {
+      const o = document.createElement("option");
+      o.value = c; o.textContent = c;
+      catSelect.appendChild(o);
+    });
+
+    function render() {
+      const q = document.getElementById("q").value.toLowerCase();
+      const v = document.getElementById("verdict").value;
+      const c = document.getElementById("cat").value;
+      const filtered = all.filter(r => {
+        if (v && r.verdict !== v) return false;
+        if (c && r.category !== c) return false;
+        if (q) {
+          const blob = `${r.claim_ref || ""} ${r.reasoning || ""} ${r.suggestion || ""}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("count").textContent = `${filtered.length} of ${all.length}`;
+
+      document.getElementById("content").innerHTML = filtered.map(r => `
+        <div class="card">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+            ${verdictBadge(r.verdict)}
+            <span class="badge muted">${escape(r.category || "")}</span>
+            <span class="mono small muted">${escape(r.claim_ref || "")}</span>
+          </div>
+          <div>${escape(r.reasoning || "")}</div>
+          ${r.suggestion ? `<div class="small muted" style="margin-top:6px"><strong>Suggestion:</strong> ${escape(r.suggestion)}</div>` : ""}
+        </div>
+      `).join("") || `<div class="empty">No findings match the filters.</div>`;
+    }
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("verdict").addEventListener("change", render);
+    document.getElementById("cat").addEventListener("change", render);
+    render();
+  }).catch(err => {
+    document.getElementById("content").innerHTML = `<div class="empty">Failed to load: ${escape(err.message)}</div>`;
+  });
+  </script>
+</body>
+</html>

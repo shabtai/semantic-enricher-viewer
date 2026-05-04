@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semantic Enricher — Column</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Semantic Enricher — Findings Viewer</h1>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="tables.html">Tables</a>
+      <a href="findings.html">Review findings</a>
+      <a href="traps.html">Trap findings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="dataset-tag">lincs_masked</div>
+  </header>
+
+  <main>
+    <div class="crumbs">
+      <a href="tables.html">Tables</a> &nbsp;›&nbsp;
+      <a id="tcrumb"></a> &nbsp;›&nbsp;
+      <span id="ccrumb"></span>
+    </div>
+    <h2 id="title"></h2>
+    <div id="content"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  const ref = getQueryParam("ref");
+
+  loadAll().then(() => {
+    if (!ref) {
+      document.getElementById("content").innerHTML = `<div class="empty">Missing ?ref=&lt;Table.Column&gt;</div>`;
+      return;
+    }
+    const dot = ref.lastIndexOf(".");
+    const tableName = ref.slice(0, dot);
+    const colName = ref.slice(dot + 1);
+    const t = DATA.board.tables[tableName];
+    if (!t) {
+      document.getElementById("content").innerHTML = `<div class="empty">Unknown table: ${escape(tableName)}</div>`;
+      return;
+    }
+    const c = (t.columns || {})[colName];
+    if (!c) {
+      document.getElementById("content").innerHTML = `<div class="empty">Unknown column: ${escape(ref)}</div>`;
+      return;
+    }
+
+    document.getElementById("tcrumb").href = `table.html?name=${encodeURIComponent(tableName)}`;
+    document.getElementById("tcrumb").textContent = tableName;
+    document.getElementById("ccrumb").textContent = colName;
+    document.getElementById("title").innerHTML = `<span class="mono">${escape(ref)}</span>`;
+
+    const d = c.resolved_descriptor || {};
+    const fv = c.feature_vector || {};
+
+    const evList = (d.evidence || []).map(e => `
+      <li>
+        <div>${escape(e.description || "")}</div>
+        <div class="strength">${escape(e.evidence_type || "")} · strength ${(e.strength ?? 0).toFixed(2)}</div>
+      </li>
+    `).join("");
+
+    const candList = (c.semantic_candidates || []).map((cand, i) => `
+      <details>
+        <summary>Candidate ${i + 1}: <span class="mono">${escape(cand.semantic_type || "")}</span> · ${confidenceBar(cand.confidence)}</summary>
+        <div class="card" style="margin-top:6px">
+          <p><strong>Meaning:</strong> ${escape(cand.meaning_description || "")}</p>
+          ${(cand.evidence || []).slice(0, 5).map(e => `
+            <div class="evidence-list"><li><div>${escape(e.description || "")}</div><div class="strength">${escape(e.evidence_type || "")} · strength ${(e.strength ?? 0).toFixed(2)}</div></li></div>
+          `).join("")}
+        </div>
+      </details>
+    `).join("");
+
+    const trapsForCol = (DATA.traps || []).filter(t => (t.claim_ref || "").startsWith(`${tableName}/`) && (t.claim_ref || "").endsWith(`/${colName}`));
+    const trapsHtml = trapsForCol.map(t => `
+      <div class="card">
+        ${verdictBadge(t.verdict)} <span class="mono small">${escape(t.category || "")}</span>
+        <p>${escape(t.reasoning || "")}</p>
+        ${t.suggestion ? `<p class="small muted"><strong>Suggestion:</strong> ${escape(t.suggestion)}</p>` : ""}
+      </div>
+    `).join("");
+
+    document.getElementById("content").innerHTML = `
+      <div class="card-row">
+        <div class="metric"><div class="label">Semantic type</div><div class="value" style="font-size:16px">${escape(d.semantic_type || "—")}</div></div>
+        <div class="metric"><div class="label">Domain</div><div class="value" style="font-size:16px">${escape(d.domain || "—")}</div></div>
+        <div class="metric"><div class="label">Confidence</div><div class="value" style="font-size:16px">${confidenceBar(d.confidence)}</div></div>
+        <div class="metric"><div class="label">Status</div><div class="value" style="font-size:16px">${escape(c.resolution_status || "—")}</div></div>
+      </div>
+
+      <div class="card">
+        <h3>Resolved meaning</h3>
+        <p>${escape(d.meaning_description || "—")}</p>
+      </div>
+
+      <div class="card">
+        <h3>Profile signal</h3>
+        <table>
+          <tbody>
+            <tr><th>Distinct count</th><td>${fv.distinct_count ?? "—"}</td><th>Null rate</th><td>${fv.null_rate ?? "—"}</td></tr>
+            <tr><th>Cardinality ratio</th><td>${fv.cardinality_ratio ?? "—"}</td><th>Identifier-like</th><td>${fv.looks_like_identifier ?? "—"}</td></tr>
+            <tr><th>Mean</th><td>${fv.mean ?? "—"}</td><th>Std</th><td>${fv.std ?? "—"}</td></tr>
+            <tr><th>Min</th><td>${fv.min_value ?? "—"}</td><th>Max</th><td>${fv.max_value ?? "—"}</td></tr>
+            <tr><th>Pile-up value</th><td>${fv.pile_up_value ?? "—"}</td><th>Pile-up fraction</th><td>${fv.pile_up_fraction ?? "—"}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      ${evList ? `<div class="card"><h3>Resolution evidence</h3><ul class="evidence-list">${evList}</ul></div>` : ""}
+
+      ${trapsHtml ? `<h3>Trap findings on this column</h3>${trapsHtml}` : ""}
+
+      ${candList ? `<div class="card"><h3>Considered candidates</h3>${candList}</div>` : ""}
+    `;
+  }).catch(err => {
+    document.getElementById("content").innerHTML = `<div class="empty">Failed to load: ${escape(err.message)}</div>`;
+  });
+  </script>
+</body>
+</html>

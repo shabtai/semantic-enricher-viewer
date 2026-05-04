@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semantic Enricher — Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Semantic Enricher — Findings Viewer</h1>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="tables.html">Tables</a>
+      <a href="findings.html">Review findings</a>
+      <a href="traps.html">Trap findings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="dataset-tag">lincs_masked</div>
+  </header>
+
+  <main>
+    <div class="crumbs"><a href="tables.html">Tables</a> &nbsp;›&nbsp; <span id="crumb"></span></div>
+    <h2 id="title"></h2>
+    <div id="content"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  const tableName = getQueryParam("name");
+
+  loadAll().then(() => {
+    const t = DATA.board.tables[tableName];
+    if (!t) {
+      document.getElementById("content").innerHTML = `<div class="empty">Unknown table: ${escape(tableName)}</div>`;
+      return;
+    }
+    document.getElementById("crumb").textContent = tableName;
+    document.getElementById("title").innerHTML = `<span class="mono">${escape(tableName)}</span>`;
+
+    const cols = Object.entries(t.columns || {});
+
+    const colRows = cols.map(([cname, c]) => {
+      const d = c.resolved_descriptor || {};
+      const meaning = d.meaning_description || "";
+      const ref = c.column_ref || `${tableName}.${cname}`;
+      return `
+        <tr>
+          <td><a href="column.html?ref=${encodeURIComponent(ref)}" class="mono">${escape(cname)}</a></td>
+          <td>${escape(d.semantic_type || "—")}</td>
+          <td>${escape(d.domain || "—")}</td>
+          <td>${confidenceBar(d.confidence)}</td>
+          <td><span class="small">${escape(meaning.slice(0, 200))}${meaning.length > 200 ? "…" : ""}</span></td>
+          <td>${(c.trap_findings || []).length || ""}</td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("content").innerHTML = `
+      <div class="card-row">
+        <div class="metric"><div class="label">Entity type</div><div class="value" style="font-size:16px">${escape(t.entity_type || "—")}</div></div>
+        <div class="metric"><div class="label">Columns</div><div class="value">${cols.length}</div></div>
+        <div class="metric"><div class="label">Grain</div><div class="value" style="font-size:14px">${escape((t.grain_columns||[]).join(", ") || "—")}</div></div>
+        <div class="metric"><div class="label">Domain</div><div class="value" style="font-size:16px">${escape(t.clinical_domain || "—")}</div></div>
+      </div>
+
+      ${t.table_purpose ? `<div class="card"><h3>Purpose</h3><p>${escape(t.table_purpose)}</p></div>` : ""}
+      ${t.table_narrative ? `<div class="card"><h3>Narrative</h3><p>${escape(t.table_narrative)}</p></div>` : ""}
+
+      <h3>Columns</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Domain</th>
+            <th>Confidence</th>
+            <th>Meaning</th>
+            <th>Traps</th>
+          </tr>
+        </thead>
+        <tbody>${colRows}</tbody>
+      </table>
+    `;
+  }).catch(err => {
+    document.getElementById("content").innerHTML = `<div class="empty">Failed to load: ${escape(err.message)}</div>`;
+  });
+  </script>
+</body>
+</html>

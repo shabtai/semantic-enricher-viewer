@@ -1,0 +1,29 @@
+{
+  "experiment_type": "single_study",
+  "study_mappings": [
+    {
+      "study_id": "LINCS_L1000_CMap",
+      "columns": [
+        "num_d1",
+        "num_d2",
+        "num_dm1",
+        "num_dm2",
+        "num_dm3",
+        "num_dm4",
+        "num_dm5",
+        "num_dm6",
+        "num_dm7",
+        "num_cm1",
+        "num_cm2"
+      ],
+      "unit": "normalized_scores_and_composite_metrics",
+      "sample_type": "cell_line",
+      "organism": "Homo sapiens",
+      "confidence": 0.95,
+      "evidence": "Specific LINCS L1000 terminology (TAS, cc_q75, perturbagen), sentinel value -666, and table structure (Entity/Fact for signatures)."
+    }
+  ],
+  "comparability_warnings": [],
+  "biological_context": "High-throughput functional genomics and drug screening data consistent with the LINCS L1000 / Connectivity Map (CMap) platform. The experiment measures transcriptional responses in various human cell lines across thousands of perturbagens, including small molecules (drugs) and genetic interventions (shRNA, CRISPR). The goal is to create a library of gene-expression signatures to understand the mechanism of action of compounds and genetic perturbations.",
+  "measurement_notes": "The dataset contains hierarchical measurements ranging from individual replicates to aggregated 'Level 5' signatures. Key quality metrics include cc_q75 (75th percentile of replicate correlations, num_cm1) and TAS (Transcriptional Activity Score, num_dm1), which integrates signature strength and reproducibility. The value -666 is used as a sentinel for missing or non-applicable data. Perturbagens are classified by type (e.g., small molecule, genetic knockdown)."
+}

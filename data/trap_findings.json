@@ -1,0 +1,668 @@
+[
+  {
+    "claim_ref": "NUM_DM1_PER_PERTURBAGEN/cumulative_monotonicity/count",
+    "verdict": "warn",
+    "category": "cumulative_monotonicity",
+    "reasoning": "Column NUM_DM1_PER_PERTURBAGEN.count is perfectly monotonic within each entity (per_entity=1.00, n_entities=2547) but has resets between entities (global=0.54, resets=23074). This is the fingerprint of a cumulative/running total.",
+    "suggestion": "Do not sum NUM_DM1_PER_PERTURBAGEN.count directly \u2014 use diff() within each mean group to get incremental values, or take the last value per entity.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "per_entity_monotonicity": 1.0,
+      "global_monotonicity": 0.5374661992989485,
+      "best_grouping_column": "mean",
+      "resets_between_entities": 23074,
+      "n_qualifying_entities": 2547
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/cumulative_monotonicity/num_a1",
+    "verdict": "warn",
+    "category": "cumulative_monotonicity",
+    "reasoning": "Column ENTITY_A.num_a1 is perfectly monotonic within each entity (per_entity=1.00, n_entities=9) but has resets between entities (global=0.80, resets=18). This is the fingerprint of a cumulative/running total.",
+    "suggestion": "Do not sum ENTITY_A.num_a1 directly \u2014 use diff() within each cat_a4 group to get incremental values, or take the last value per entity.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "per_entity_monotonicity": 1.0,
+      "global_monotonicity": 0.8041237113402062,
+      "best_grouping_column": "cat_a4",
+      "resets_between_entities": 18,
+      "n_qualifying_entities": 9
+    }
+  },
+  {
+    "claim_ref": "FACT_D/cumulative_monotonicity/num_d1",
+    "verdict": "warn",
+    "category": "cumulative_monotonicity",
+    "reasoning": "Column FACT_D.num_d1 is perfectly monotonic within each entity (per_entity=1.00, n_entities=10962) but has resets between entities (global=0.59, resets=43215). This is the fingerprint of a cumulative/running total.",
+    "suggestion": "Do not sum FACT_D.num_d1 directly \u2014 use diff() within each id_c group to get incremental values, or take the last value per entity.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "per_entity_monotonicity": 1.0,
+      "global_monotonicity": 0.5896581355381114,
+      "best_grouping_column": "id_c",
+      "resets_between_entities": 43215,
+      "n_qualifying_entities": 10962
+    }
+  },
+  {
+    "claim_ref": "FACT_E/cumulative_monotonicity/num_d1",
+    "verdict": "warn",
+    "category": "cumulative_monotonicity",
+    "reasoning": "Column FACT_E.num_d1 is perfectly monotonic within each entity (per_entity=1.00, n_entities=3608) but has resets between entities (global=0.65, resets=35134). This is the fingerprint of a cumulative/running total.",
+    "suggestion": "Do not sum FACT_E.num_d1 directly \u2014 use diff() within each code_e1 group to get incremental values, or take the last value per entity.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "per_entity_monotonicity": 1.0,
+      "global_monotonicity": 0.6486464864648647,
+      "best_grouping_column": "code_e1",
+      "resets_between_entities": 35134,
+      "n_qualifying_entities": 3608
+    }
+  },
+  {
+    "claim_ref": "FACT_E/cumulative_monotonicity/num_d2",
+    "verdict": "warn",
+    "category": "cumulative_monotonicity",
+    "reasoning": "Column FACT_E.num_d2 is perfectly monotonic within each entity (per_entity=1.00, n_entities=3608) but has resets between entities (global=0.64, resets=36455). This is the fingerprint of a cumulative/running total.",
+    "suggestion": "Do not sum FACT_E.num_d2 directly \u2014 use diff() within each code_e1 group to get incremental values, or take the last value per entity.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "per_entity_monotonicity": 1.0,
+      "global_monotonicity": 0.6354463544635446,
+      "best_grouping_column": "code_e1",
+      "resets_between_entities": 36455,
+      "n_qualifying_entities": 3608
+    }
+  },
+  {
+    "claim_ref": "NUM_DM1_PER_PERTURBAGEN/entity_duplicates/id_c",
+    "verdict": "warn",
+    "category": "entity_duplicates",
+    "reasoning": "Column 'id_c' is a row identifier: dropping it reveals 8721 duplicate rows (17.5% of 49926 rows, 5 groups, max group size 5458). Candidate natural key: (std, mean, min, max) with 82.5% uniqueness.",
+    "suggestion": "Deduplicate before analysis. 'id_c' masks 8721 duplicate observations.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "NUM_DM1_PER_PERTURBAGEN/grain_is_row_identifier/id_c",
+    "verdict": "warn",
+    "category": "entity_duplicates",
+    "reasoning": "The proposed grain column 'id_c' is a row identifier, not a meaningful analytical grain. Any column with unique values trivially satisfies grain validation.",
+    "suggestion": "Use the natural key (std, mean, min, max) as the analytical grain instead.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_A/entity_duplicates/id_a",
+    "verdict": "warn",
+    "category": "entity_duplicates",
+    "reasoning": "Column 'id_a' is a row identifier: dropping it reveals 4 duplicate rows (4.1% of 98 rows, 4 groups, max group size 2). Candidate natural key: (ref_a1, code_a1, ref_a2, text_a1) with 95.9% uniqueness.",
+    "suggestion": "Deduplicate before analysis. 'id_a' masks 4 duplicate observations.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_A/grain_is_row_identifier/id_a",
+    "verdict": "warn",
+    "category": "entity_duplicates",
+    "reasoning": "The proposed grain column 'id_a' is a row identifier, not a meaningful analytical grain. Any column with unique values trivially satisfies grain validation.",
+    "suggestion": "Use the natural key (ref_a1, code_a1, ref_a2, text_a1) as the analytical grain instead.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_D/marker_rollup/id_c",
+    "verdict": "warn",
+    "category": "rollup_contamination",
+    "reasoning": "Table 'FACT_D' contains summary rows marked by id_c='PERT_99995' (and similar markers). Detected 10 rollup rows (0.0%) across 6 groups. Marker co-occurrence rate: 100%. Detection confidence: 90%. These rows will double-count if not filtered.",
+    "suggestion": "Filter: WHERE exclude rows with marker patterns in id_c, code_c1 before aggregation. The 10 summary rows contain aggregated values.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.9,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_E/marker_rollup/id_c",
+    "verdict": "warn",
+    "category": "rollup_contamination",
+    "reasoning": "Table 'FACT_E' contains summary rows marked by id_c='PERT_99995' (and similar markers). Detected 4 rollup rows (0.0%) across 4 groups. Marker co-occurrence rate: 100%. Detection confidence: 90%. These rows will double-count if not filtered.",
+    "suggestion": "Filter: WHERE exclude rows with marker patterns in code_e1, id_c, code_c1 before aggregation. The 4 summary rows contain aggregated values.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.9,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_D_METRICS/marker_rollup/id_c",
+    "verdict": "warn",
+    "category": "rollup_contamination",
+    "reasoning": "Table 'FACT_D_METRICS' contains summary rows marked by id_c='PERT_99995' (and similar markers). Detected 10 rollup rows (0.0%) across 8 groups. Marker co-occurrence rate: 100%. Detection confidence: 90%. These rows will double-count if not filtered.",
+    "suggestion": "Filter: WHERE exclude rows with marker patterns in id_c, code_c1 before aggregation. The 10 summary rows contain aggregated values.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.9,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_C_METRICS/control_subset_filter_required/cat_c1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_C_METRICS, 1 of 13 distinct cat_c1 values show degenerate num_cm2 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['PTYPE_6BD05']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_cm2 or counting distinct 'treatments' / active rows on cat_c1, exclude these control-like values: ['PTYPE_6BD05']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_cm2",
+      "control_values": [
+        "PTYPE_6BD05"
+      ],
+      "outlier_count": 1,
+      "total_categories": 13,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/control_subset_filter_required/text_a1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_A, 2 of 11 distinct text_a1 values show degenerate num_a1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666', 'MOD_DD957']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_a1 or counting distinct 'treatments' / active rows on text_a1, exclude these control-like values: ['-666', 'MOD_DD957']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_a1",
+      "control_values": [
+        "-666",
+        "MOD_DD957"
+      ],
+      "outlier_count": 2,
+      "total_categories": 11,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/control_subset_filter_required/cat_a3",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_A, 3 of 20 distinct cat_a3 values show degenerate num_a1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['PS_62107', 'PS_77D3A', 'PS_A6AE4']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_a1 or counting distinct 'treatments' / active rows on cat_a3, exclude these control-like values: ['PS_62107', 'PS_77D3A', 'PS_A6AE4']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_a1",
+      "control_values": [
+        "PS_62107",
+        "PS_77D3A",
+        "PS_A6AE4"
+      ],
+      "outlier_count": 3,
+      "total_categories": 20,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/control_subset_filter_required/cat_a4",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_A, 3 of 44 distinct cat_a4 values show degenerate num_a1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666', 'STY_21F98', 'STY_E431E']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_a1 or counting distinct 'treatments' / active rows on cat_a4, exclude these control-like values: ['-666', 'STY_21F98', 'STY_E431E']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_a1",
+      "control_values": [
+        "-666",
+        "STY_21F98",
+        "STY_E431E"
+      ],
+      "outlier_count": 3,
+      "total_categories": 44,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/control_subset_filter_required/cat_a6",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_A, 4 of 13 distinct cat_a6 values show degenerate num_a1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666', 'VEN_8B561', 'VEN_93B5C', 'VEN_A669F']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_a1 or counting distinct 'treatments' / active rows on cat_a6, exclude these control-like values: ['-666', 'VEN_8B561', 'VEN_93B5C', 'VEN_A669F']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_a1",
+      "control_values": [
+        "-666",
+        "VEN_8B561",
+        "VEN_93B5C",
+        "VEN_A669F"
+      ],
+      "outlier_count": 4,
+      "total_categories": 13,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/control_subset_filter_required/cat_a7",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_A, 1 of 3 distinct cat_a7 values show degenerate num_a1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_a1 or counting distinct 'treatments' / active rows on cat_a7, exclude these control-like values: ['-666']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_a1",
+      "control_values": [
+        "-666"
+      ],
+      "outlier_count": 1,
+      "total_categories": 3,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "ENTITY_A/control_subset_filter_required/cat_a8",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In ENTITY_A, 1 of 3 distinct cat_a8 values show degenerate num_a1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_a1 or counting distinct 'treatments' / active rows on cat_a8, exclude these control-like values: ['-666']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_a1",
+      "control_values": [
+        "-666"
+      ],
+      "outlier_count": 1,
+      "total_categories": 3,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "FACT_D/control_subset_filter_required/cat_c1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_D, 3 of 13 distinct cat_c1 values show degenerate num_d1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['PTYPE_536EB', 'PTYPE_C74C9', 'PTYPE_DA620']. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d1 or counting distinct 'treatments' / active rows on cat_c1, exclude these control-like values: ['PTYPE_536EB', 'PTYPE_C74C9', 'PTYPE_DA620']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d1",
+      "control_values": [
+        "PTYPE_536EB",
+        "PTYPE_C74C9",
+        "PTYPE_DA620"
+      ],
+      "outlier_count": 3,
+      "total_categories": 13,
+      "numeric_sentinel": null
+    }
+  },
+  {
+    "claim_ref": "FACT_D/control_subset_filter_required/cat_d1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_D, 2 of 7 distinct cat_d1 values show degenerate num_d1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666', 'DU_4345C']. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d1 or counting distinct 'treatments' / active rows on cat_d1, exclude these control-like values: ['-666', 'DU_4345C']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d1",
+      "control_values": [
+        "-666",
+        "DU_4345C"
+      ],
+      "outlier_count": 2,
+      "total_categories": 7,
+      "numeric_sentinel": null
+    }
+  },
+  {
+    "claim_ref": "FACT_D/control_subset_filter_required/cat_d1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_D, 2 of 7 distinct cat_d1 values show degenerate num_d2 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['DU_7D65C', 'DU_972E0']. Numeric pile-up sentinel: 96.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d2 or counting distinct 'treatments' / active rows on cat_d1, exclude these control-like values: ['DU_7D65C', 'DU_972E0']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d2",
+      "control_values": [
+        "DU_7D65C",
+        "DU_972E0"
+      ],
+      "outlier_count": 2,
+      "total_categories": 7,
+      "numeric_sentinel": 96.0
+    }
+  },
+  {
+    "claim_ref": "FACT_D/control_subset_filter_required/text_d2",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_D, 1 of 12 distinct text_d2 values show degenerate num_d2 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['ITIME_58FCC']. Numeric pile-up sentinel: 96.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d2 or counting distinct 'treatments' / active rows on text_d2, exclude these control-like values: ['ITIME_58FCC']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d2",
+      "control_values": [
+        "ITIME_58FCC"
+      ],
+      "outlier_count": 1,
+      "total_categories": 12,
+      "numeric_sentinel": 96.0
+    }
+  },
+  {
+    "claim_ref": "FACT_E/control_subset_filter_required/cat_d1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_E, 2 of 8 distinct cat_d1 values show degenerate num_d1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666', 'DU_B8D09']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d1 or counting distinct 'treatments' / active rows on cat_d1, exclude these control-like values: ['-666', 'DU_B8D09']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d1",
+      "control_values": [
+        "-666",
+        "DU_B8D09"
+      ],
+      "outlier_count": 2,
+      "total_categories": 8,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "FACT_E/control_subset_filter_required/cat_d1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_E, 2 of 8 distinct cat_d1 values show degenerate num_d2 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['-666', 'DU_7D65C']. Numeric pile-up sentinel: 96.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d2 or counting distinct 'treatments' / active rows on cat_d1, exclude these control-like values: ['-666', 'DU_7D65C']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d2",
+      "control_values": [
+        "-666",
+        "DU_7D65C"
+      ],
+      "outlier_count": 2,
+      "total_categories": 8,
+      "numeric_sentinel": 96.0
+    }
+  },
+  {
+    "claim_ref": "FACT_E/control_subset_filter_required/num_d2",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_E, 5 of 12 distinct num_d2 values show degenerate num_d1 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['72', '96', '120', '144', '168']. Numeric pile-up sentinel: -666.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_d1 or counting distinct 'treatments' / active rows on num_d2, exclude these control-like values: ['72', '96', '120', '144', '168']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_d1",
+      "control_values": [
+        "72",
+        "96",
+        "120",
+        "144",
+        "168"
+      ],
+      "outlier_count": 5,
+      "total_categories": 12,
+      "numeric_sentinel": -666.0
+    }
+  },
+  {
+    "claim_ref": "FACT_D_METRICS/control_subset_filter_required/cat_c1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_D_METRICS, 6 of 13 distinct cat_c1 values show degenerate num_dm6 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['PTYPE_01D99', 'PTYPE_0A19D', 'PTYPE_536EB', 'PTYPE_5565E', 'PTYPE_D60ED', 'PTYPE_DA620']. Numeric pile-up sentinel: 0.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_dm6 or counting distinct 'treatments' / active rows on cat_c1, exclude these control-like values: ['PTYPE_01D99', 'PTYPE_0A19D', 'PTYPE_536EB', 'PTYPE_5565E', 'PTYPE_D60ED', 'PTYPE_DA620']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_dm6",
+      "control_values": [
+        "PTYPE_01D99",
+        "PTYPE_0A19D",
+        "PTYPE_536EB",
+        "PTYPE_5565E",
+        "PTYPE_D60ED",
+        "PTYPE_DA620"
+      ],
+      "outlier_count": 6,
+      "total_categories": 13,
+      "numeric_sentinel": 0.0
+    }
+  },
+  {
+    "claim_ref": "FACT_D_METRICS/control_subset_filter_required/cat_c1",
+    "verdict": "warn",
+    "category": "control_subset_filter_required",
+    "reasoning": "In FACT_D_METRICS, 2 of 13 distinct cat_c1 values show degenerate num_dm7 distributions (majority-NaN, constant within group while peers vary, or majority equal to a sentinel pile-up). Outlier values: ['PTYPE_01D99', 'PTYPE_5565E']. Numeric pile-up sentinel: 3.0. This pattern is consistent with control rows / sentinel categories that a treatment-only analysis must filter out.",
+    "suggestion": "Before aggregating num_dm7 or counting distinct 'treatments' / active rows on cat_c1, exclude these control-like values: ['PTYPE_01D99', 'PTYPE_5565E']. Verify against documentation or a domain prior.",
+    "source": "heuristic",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {
+      "linked_numeric_column": "num_dm7",
+      "control_values": [
+        "PTYPE_01D99",
+        "PTYPE_5565E"
+      ],
+      "outlier_count": 2,
+      "total_categories": 13,
+      "numeric_sentinel": 3.0
+    }
+  },
+  {
+    "claim_ref": "NUM_DM1_PER_PERTURBAGEN/skill/count",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column NUM_DM1_PER_PERTURBAGEN.count has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "1"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_C_METRICS/skill/num_cm2",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column ENTITY_C_METRICS.num_cm2 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "-666.0"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_A/skill/num_a1",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column ENTITY_A.num_a1 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "-666"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_D/skill/num_d2",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column FACT_D.num_d2 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "96"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_E/skill/num_d1",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column FACT_E.num_d1 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "-666.0"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_E/skill/num_d2",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column FACT_E.num_d2 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "96"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_D_METRICS/skill/num_dm6",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column FACT_D_METRICS.num_dm6 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "0.0"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "FACT_D_METRICS/skill/num_dm7",
+    "verdict": "warn",
+    "category": "lod_limit_pile_up",
+    "reasoning": "The column FACT_D_METRICS.num_dm7 has a massive concentration of identical values at a single point (often at the minimum or maximum of the observed range). This often indicates a 'Limit of Detection' where values below or above a certain threshold are clipped to that threshold.",
+    "suggestion": "Treat the spiked value as censored data rather than an exact measurement. Use survival analysis or Tobit regression models, and verify the instrument's detection limits.",
+    "source": "skill",
+    "skill_id": "skill_3092a6d9",
+    "matched_values": [
+      "3"
+    ],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_C_METRICS/pile_up_reclassified/num_cm2",
+    "verdict": "warn",
+    "category": "pile_up_reclassified",
+    "reasoning": "Pile-up at -666.0 in ENTITY_C_METRICS.num_cm2 reclassified from lod_floor to unknown_pile_up. Mechanism: other. The value -666.0 is a common placeholder for missing or null data (especially in LINCS/CMAP datasets) rather than a true measurement or a limit of detection.",
+    "suggestion": null,
+    "source": "llm",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_A/pile_up_reclassified/num_a1",
+    "verdict": "warn",
+    "category": "pile_up_reclassified",
+    "reasoning": "Pile-up at -666.0 in ENTITY_A.num_a1 reclassified from lod_floor to unknown_pile_up. Mechanism: other. The value -666.0 for donor age is clearly a missing value placeholder, as negative age is impossible. It does not represent a detection limit or cap.",
+    "suggestion": null,
+    "source": "llm",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  },
+  {
+    "claim_ref": "ENTITY_B/pile_up_reclassified/flag_b2",
+    "verdict": "warn",
+    "category": "pile_up_reclassified",
+    "reasoning": "Pile-up at 1.0 in ENTITY_B.flag_b2 reclassified from ceiling_cap to unknown_pile_up. Mechanism: ordinal_encoding. This is a Boolean indicator (0=No, 1=Yes). The pile-up exists simply because it is a binary categorical variable encoded as numbers, and 1.0 is the majority class.",
+    "suggestion": null,
+    "source": "llm",
+    "skill_id": null,
+    "matched_values": [],
+    "confidence": 0.0,
+    "evidence": {}
+  }
+]

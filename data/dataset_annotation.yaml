@@ -1,0 +1,14 @@
+domain: experimental
+confidence: 0.85
+reasoning: The presence of the table 'NUM_DM1_PER_PERTURBAGEN' is the strongest signal.
+  'Perturbagen' is a technical term used in experimental biology and drug discovery
+  to describe substances (like drugs or CRISPR guides) that perturb a biological system.
+  The associated metric tables (ENTITY_C_METRICS, FACT_D_METRICS) containing statistics
+  like mean and standard deviation suggest assay measurements and experimental replicates.
+signals: []
+subdomain: pharmacology/drug screening
+organism: null
+created_at: '2026-04-25T15:07:34.845774'
+enricher_version: 0.1.0
+manually_verified: false
+notes: null

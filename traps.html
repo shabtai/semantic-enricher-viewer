@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semantic Enricher — Trap Findings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Semantic Enricher — Findings Viewer</h1>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="tables.html">Tables</a>
+      <a href="findings.html">Review findings</a>
+      <a href="traps.html">Trap findings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="dataset-tag">lincs_masked</div>
+  </header>
+
+  <main>
+    <h2>Trap findings</h2>
+    <p class="muted small">Analytical landmines a downstream analyst would step on: sentinel pile-ups, cumulative monotonicity, rollup contamination, hidden duplicates, control subsets that need filtering.</p>
+
+    <div class="filter-bar">
+      <input id="q" placeholder="Search reasoning, claim_ref, suggestion…">
+      <select id="cat">
+        <option value="">All categories</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div id="content"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  loadAll().then(() => {
+    const all = DATA.traps;
+    const cats = [...new Set(all.map(t => t.category))].sort();
+    const catSelect = document.getElementById("cat");
+    cats.forEach(c => {
+      const o = document.createElement("option");
+      o.value = c; o.textContent = c;
+      catSelect.appendChild(o);
+    });
+
+    function refLink(claim_ref) {
+      // claim_ref shape: "TABLE/category/column" — link to column page when we can split it
+      const parts = (claim_ref || "").split("/");
+      if (parts.length >= 3) {
+        const table = parts[0];
+        const col = parts[parts.length - 1];
+        if (DATA.board.tables[table] && DATA.board.tables[table].columns[col]) {
+          return `<a href="column.html?ref=${encodeURIComponent(table + "." + col)}" class="mono small">${escape(claim_ref)}</a>`;
+        }
+      }
+      return `<span class="mono small muted">${escape(claim_ref || "")}</span>`;
+    }
+
+    function render() {
+      const q = document.getElementById("q").value.toLowerCase();
+      const c = document.getElementById("cat").value;
+      const filtered = all.filter(t => {
+        if (c && t.category !== c) return false;
+        if (q) {
+          const blob = `${t.claim_ref || ""} ${t.reasoning || ""} ${t.suggestion || ""}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("count").textContent = `${filtered.length} of ${all.length}`;
+
+      document.getElementById("content").innerHTML = filtered.map(t => `
+        <div class="card">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+            ${verdictBadge(t.verdict)}
+            <span class="badge muted">${escape(t.category || "")}</span>
+            ${refLink(t.claim_ref)}
+          </div>
+          <div>${escape(t.reasoning || "")}</div>
+          ${t.suggestion ? `<div class="small muted" style="margin-top:6px"><strong>Suggestion:</strong> ${escape(t.suggestion)}</div>` : ""}
+          ${t.evidence ? `<details><summary>Evidence</summary><pre class="code">${escape(JSON.stringify(t.evidence, null, 2))}</pre></details>` : ""}
+        </div>
+      `).join("") || `<div class="empty">No traps match the filters.</div>`;
+    }
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("cat").addEventListener("change", render);
+    render();
+  }).catch(err => {
+    document.getElementById("content").innerHTML = `<div class="empty">Failed to load: ${escape(err.message)}</div>`;
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semantic Enricher — Overview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Semantic Enricher — Findings Viewer</h1>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="tables.html">Tables</a>
+      <a href="findings.html">Review findings</a>
+      <a href="traps.html">Trap findings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="dataset-tag">lincs_masked</div>
+  </header>
+
+  <main>
+    <h2>Dataset overview</h2>
+
+    <div class="card-row" id="metrics"></div>
+
+    <div class="card">
+      <h3>Experiment recovery</h3>
+      <div id="experiment"></div>
+    </div>
+
+    <div class="card">
+      <h3>Dataset annotation (auto-generated)</h3>
+      <pre class="code" id="annotation"></pre>
+    </div>
+
+    <div class="card">
+      <h3>About this demo</h3>
+      <p>
+        This is a real LINCS L1000 / Connectivity Map (CMap) dataset where every
+        column name has been obfuscated (e.g. <span class="mono">id_c</span>,
+        <span class="mono">cat_c1</span>, <span class="mono">num_d1</span>).
+        The semantic enricher recovered the experiment identity, column meanings,
+        relationships, and analytical traps from <em>data signal alone</em>.
+      </p>
+      <p class="small muted">
+        Source: <span class="mono">datasets/lincs_masked/data/.semantic-enricher/</span> —
+        captured by the <span class="mono">semantic-enricher enrich</span> pipeline.
+      </p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  loadAll().then(() => {
+    const tables = Object.keys(DATA.board.tables || {});
+    const allCols = tables.flatMap(t => Object.values(DATA.board.tables[t].columns || {}));
+    const resolved = allCols.filter(c => c.resolution_status === "resolved").length;
+    const traps = DATA.traps.length;
+    const reviews = DATA.reviews.length;
+    const fails = DATA.reviews.filter(r => r.verdict === "fail").length;
+    const warns = DATA.reviews.filter(r => r.verdict === "warn").length;
+
+    document.getElementById("metrics").innerHTML = `
+      <div class="metric"><div class="label">Tables</div><div class="value">${tables.length}</div></div>
+      <div class="metric"><div class="label">Columns</div><div class="value">${allCols.length}</div><div class="sub">${resolved} resolved</div></div>
+      <div class="metric"><div class="label">Trap findings</div><div class="value">${traps}</div><div class="sub">analytical landmines</div></div>
+      <div class="metric"><div class="label">Review findings</div><div class="value">${reviews}</div><div class="sub">${fails} FAIL · ${warns} WARN</div></div>
+    `;
+
+    const exp = DATA.experiment;
+    const sm = (exp.study_mappings && exp.study_mappings[0]) || {};
+    document.getElementById("experiment").innerHTML = `
+      <p><strong>Identified experiment:</strong> <span class="mono">${escape(sm.study_id || "?")}</span> &nbsp; ${confidenceBar(sm.confidence)}</p>
+      <p><strong>Organism:</strong> ${escape(sm.organism || "?")} &nbsp; <strong>Sample type:</strong> ${escape(sm.sample_type || "?")}</p>
+      <p><strong>Evidence:</strong> ${escape(sm.evidence || "")}</p>
+      <details><summary>Biological context</summary>
+        <p class="small">${escape(exp.biological_context || "")}</p>
+      </details>
+      <details><summary>Measurement notes</summary>
+        <p class="small">${escape(exp.measurement_notes || "")}</p>
+      </details>
+    `;
+
+    document.getElementById("annotation").textContent = DATA.annotation;
+  }).catch(err => {
+    document.querySelector("main").innerHTML = `<div class="empty">Failed to load data: ${escape(err.message)}</div>`;
+  });
+  </script>
+</body>
+</html>

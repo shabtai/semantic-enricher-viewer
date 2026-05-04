@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semantic Enricher — Tables</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Semantic Enricher — Findings Viewer</h1>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="tables.html">Tables</a>
+      <a href="findings.html">Review findings</a>
+      <a href="traps.html">Trap findings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="dataset-tag">lincs_masked</div>
+  </header>
+
+  <main>
+    <h2>Tables</h2>
+    <div id="content"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  loadAll().then(() => {
+    const rows = Object.entries(DATA.board.tables).map(([name, t]) => {
+      const cols = Object.values(t.columns || {});
+      const resolved = cols.filter(c => c.resolution_status === "resolved").length;
+      return `
+        <tr>
+          <td><a href="table.html?name=${encodeURIComponent(name)}" class="mono">${escape(name)}</a></td>
+          <td>${escape(t.entity_type || "—")}</td>
+          <td>${escape(t.clinical_domain || "—")}</td>
+          <td>${cols.length}</td>
+          <td>${resolved}/${cols.length}</td>
+          <td>${escape((t.grain_columns || []).join(", ") || "—")}</td>
+          <td><span class="small muted">${escape((t.table_purpose || "").slice(0, 140))}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("content").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Table</th>
+            <th>Entity type</th>
+            <th>Domain</th>
+            <th>Columns</th>
+            <th>Resolved</th>
+            <th>Grain</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }).catch(err => {
+    document.getElementById("content").innerHTML = `<div class="empty">Failed to load: ${escape(err.message)}</div>`;
+  });
+  </script>
+</body>
+</html>
